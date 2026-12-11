@@ -15,8 +15,10 @@ export default function SupportSuccessPage() {
             <CheckCircle2 className="w-10 h-10" />
           </div>
           <h2 className="text-2xl font-serif mb-4">Contribution Received</h2>
+          {/* TEMPORARY CHRISTMAS CONCERT VERSION — Original Romanian Festival copy saved below for restoring after the concert:
+              "Thank you for supporting the Romanian Festival. A receipt for your contribution is on its way to your email." */}
           <p className="text-muted-foreground mb-8 max-w-md">
-            Thank you for supporting the Romanian Festival. A receipt for your contribution is on its way to your email.
+            Thank you for supporting Sărbătoarea Colindului, our Romanian Christmas concert. A receipt for your contribution is on its way to your email.
           </p>
           <Link
             href="/"

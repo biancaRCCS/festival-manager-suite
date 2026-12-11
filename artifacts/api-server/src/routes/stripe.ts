@@ -409,7 +409,7 @@ export async function createContributionCheckout(params: {
           // },
           product_data: {
             name: "Christmas Concert Sponsorship",
-            description: "Christmas Concert Sponsorship",
+            description: "Sărbătoarea Colindului — Saturday, December 12, 2026",
           },
         },
         quantity: 1,
