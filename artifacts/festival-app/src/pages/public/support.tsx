@@ -85,6 +85,14 @@ export default function SupportPage() {
       logoSrc={`${import.meta.env.BASE_URL.replace(/\/$/, "")}/sarbatoarea-colindului-tree@160.png`}
       logoAlt="Sărbătoarea Colindului – embroidered Christmas tree logo"
       logoClassName="h-11 w-auto bg-white rounded-sm p-0.5 shadow-sm"
+      beforeTitle={
+        <img
+          src={`${import.meta.env.BASE_URL.replace(/\/$/, "")}/sarbatoarea-colindului-ornaments.png`}
+          alt=""
+          aria-hidden="true"
+          className="w-full h-auto mb-6 select-none pointer-events-none"
+        />
+      }
     >
       <div className="-mt-6 mb-8 space-y-4">
         <p className="font-serif text-xl md:text-2xl text-secondary/85 font-semibold">
