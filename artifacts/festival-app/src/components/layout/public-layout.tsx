@@ -5,27 +5,31 @@ export function PublicLayout({
   children,
   title,
   subtitle,
+  containerClassName,
   headerClassName,
   logoSrc,
   logoAlt,
   logoClassName,
+  brandLabel,
   titleClassName,
   beforeTitle,
 }: {
   children: React.ReactNode
   title: string
   subtitle?: string
+  containerClassName?: string
   headerClassName?: string
   logoSrc?: string
   logoAlt?: string
   logoClassName?: string
+  brandLabel?: string
   titleClassName?: string
   beforeTitle?: React.ReactNode
 }) {
   const defaultLogoSrc = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/festival-dancers-navy@120.png`
 
   return (
-    <div className="min-h-screen bg-background flex flex-col font-sans">
+    <div className={cn("min-h-screen bg-background flex flex-col font-sans", containerClassName)}>
       {/* Navy header bar — matches RCCS */}
       <header className={cn("w-full bg-secondary shadow-md", headerClassName)}>
         <div className="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
@@ -37,7 +41,7 @@ export function PublicLayout({
                 className={cn("h-10 w-auto", logoClassName)}
               />
               <span className="font-serif font-bold text-lg text-white hidden sm:block tracking-wide">
-                Romanian Festival
+                {brandLabel ?? "Romanian Festival"}
               </span>
             </div>
           </Link>

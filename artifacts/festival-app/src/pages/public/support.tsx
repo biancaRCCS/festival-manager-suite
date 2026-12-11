@@ -80,8 +80,10 @@ export default function SupportPage() {
   return (
     <PublicLayout
       title="Sărbătoarea Colindului"
-      titleClassName="font-wordmark font-normal text-primary"
-      headerClassName="bg-primary"
+      containerClassName="bg-white"
+      titleClassName="font-wordmark font-normal text-[#7A1222]"
+      headerClassName="bg-[#7A1222]"
+      brandLabel="Romanian Community Center of Sacramento"
       logoSrc={`${import.meta.env.BASE_URL.replace(/\/$/, "")}/sarbatoarea-colindului-tree@160.png`}
       logoAlt="Sărbătoarea Colindului – embroidered Christmas tree logo"
       logoClassName="h-11 w-auto bg-white rounded-sm p-0.5 shadow-sm"
@@ -105,7 +107,7 @@ export default function SupportPage() {
           Saturday, December 12, 2026 • 6:00 PM • 7800 Wonder St, Citrus Heights, CA 95610
         </p>
       </div>
-      <Card className="border-t-4 border-t-primary shadow-lg bg-card/90 backdrop-blur">
+      <Card className="border-t-4 border-t-[#7A1222] shadow-lg bg-white">
         <CardContent className="p-8 md:p-10">
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
@@ -126,8 +128,8 @@ export default function SupportPage() {
                       className={cn(
                         "h-14 px-3 rounded-md border text-sm sm:text-base font-medium transition-colors flex items-center justify-center text-center whitespace-nowrap",
                         currentPreset === String(preset.amount) && !isOther
-                          ? "border-primary bg-primary/10 text-primary shadow-sm"
-                          : "border-input bg-background hover:bg-muted text-foreground"
+                          ? "border-[#7A1222] bg-[#7A1222] text-white shadow-sm"
+                          : "border-input bg-stone-50 hover:bg-stone-100 text-foreground"
                       )}
                     >
                       {preset.label}
@@ -146,8 +148,8 @@ export default function SupportPage() {
                     className={cn(
                       "h-14 px-3 rounded-md border text-sm sm:text-base font-medium transition-colors flex items-center justify-center",
                       isOther
-                        ? "border-primary bg-primary/10 text-primary shadow-sm"
-                        : "border-input bg-background hover:bg-muted text-foreground"
+                        ? "border-[#7A1222] bg-[#7A1222] text-white shadow-sm"
+                        : "border-input bg-stone-50 hover:bg-stone-100 text-foreground"
                     )}
                   >
                     {/* Original Romanian Festival label: Other */}
@@ -215,7 +217,7 @@ export default function SupportPage() {
 
               <Button
                 type="submit"
-                className="w-full h-14 text-base font-bold tracking-wide uppercase mt-4"
+                className="w-full h-14 text-base font-bold tracking-wide uppercase mt-4 bg-[#7A1222] hover:bg-[#5E0E1A] text-white"
                 disabled={isPending}
               >
                 {isPending ? "Processing..." : "Continue to Payment"}
