@@ -80,6 +80,7 @@ export default function SupportPage() {
   return (
     <PublicLayout
       title="Sărbătoarea Colindului"
+      titleClassName="font-wordmark font-normal text-primary"
       headerClassName="bg-primary"
       logoSrc={`${import.meta.env.BASE_URL.replace(/\/$/, "")}/sarbatoarea-colindului-tree@160.png`}
       logoAlt="Sărbătoarea Colindului – embroidered Christmas tree logo"

@@ -9,6 +9,7 @@ export function PublicLayout({
   logoSrc,
   logoAlt,
   logoClassName,
+  titleClassName,
 }: {
   children: React.ReactNode
   title: string
@@ -17,6 +18,7 @@ export function PublicLayout({
   logoSrc?: string
   logoAlt?: string
   logoClassName?: string
+  titleClassName?: string
 }) {
   const defaultLogoSrc = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/festival-dancers-navy@120.png`
 
@@ -49,7 +51,7 @@ export function PublicLayout({
         <div className="w-full max-w-2xl">
           {/* Page title */}
           <div className="mb-10">
-            <h1 className="font-serif text-4xl md:text-5xl text-secondary font-bold mb-1 leading-tight section-underline">
+            <h1 className={cn("font-serif text-4xl md:text-5xl text-secondary font-bold mb-1 leading-tight section-underline", titleClassName)}>
               {title}
             </h1>
             {subtitle && (
