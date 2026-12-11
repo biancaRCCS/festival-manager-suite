@@ -150,7 +150,8 @@ export default function SupportPage() {
                         : "border-input bg-background hover:bg-muted text-foreground"
                     )}
                   >
-                    Other
+                    {/* Original Romanian Festival label: Other */}
+                    Donate
                   </button>
                 </div>
               </div>
@@ -161,7 +162,8 @@ export default function SupportPage() {
                   name="amount"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Custom Amount ($)</FormLabel>
+                      {/* Original Romanian Festival label: Custom Amount ($) */}
+                      <FormLabel>Your Donation ($)</FormLabel>
                       <FormControl>
                         <Input 
                           type="number" 
