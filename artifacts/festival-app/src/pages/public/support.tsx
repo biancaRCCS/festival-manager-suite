@@ -11,7 +11,23 @@ import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import { useToast } from "@/hooks/use-toast";
 
-const PRESETS = [50, 100, 200, 500];
+/*
+ * TEMPORARY CHRISTMAS CONCERT VERSION — Original Romanian Festival copy & amounts saved below for restoring after the concert:
+ *
+ * const PRESETS = [50, 100, 200, 500];
+ * defaultValues: { name: "", email: "", amount: 100, preset: "100" }
+ *
+ * <PublicLayout
+ *   title="25 Years and Counting"
+ *   subtitle="Since 2001, this community has built something worth continuing. Contributions help us keep building — this festival, and the events that follow."
+ * >
+ * Preset grid was: grid-cols-2 md:grid-cols-5 gap-3, button label: $${preset}
+ */
+const PRESETS = [
+  { label: "Bronze $100", amount: 100 },
+  { label: "Silver $275", amount: 275 },
+  { label: "Gold $500", amount: 500 },
+];
 
 const formSchema = z.object({
   name: z.string().min(1, "Name is required"),
@@ -61,10 +77,18 @@ export default function SupportPage() {
   const isPending = createCheckout.isPending;
 
   return (
-    <PublicLayout
-      title="25 Years and Counting"
-      subtitle="Since 2001, this community has built something worth continuing. Contributions help us keep building — this festival, and the events that follow."
-    >
+    <PublicLayout title="Sărbătoarea Colindului">
+      <div className="-mt-6 mb-8 space-y-4">
+        <p className="font-serif text-xl md:text-2xl text-secondary/85 font-semibold">
+          A Celebration of Romanian Christmas Carols
+        </p>
+        <p className="text-base text-muted-foreground leading-relaxed">
+          Our Christmas concert is our gift to the community: free &amp; open to all, celebrating Romanian traditions handed down through the ages. If our concerts bring you joy, we&apos;d be honored to have you join us as a sponsor &amp; help pass these traditions on to the next generation. Thank you!
+        </p>
+        <p className="text-sm md:text-base font-medium text-foreground">
+          Saturday, December 12, 2026 • 6:00 PM • 7800 Wonder St, Citrus Heights, CA 95610
+        </p>
+      </div>
       <Card className="border-t-4 border-t-primary shadow-lg bg-card/90 backdrop-blur">
         <CardContent className="p-8 md:p-10">
           <Form {...form}>
@@ -72,25 +96,25 @@ export default function SupportPage() {
 
               <div className="space-y-4">
                 <FormLabel className="text-base font-semibold text-foreground">Select an amount</FormLabel>
-                <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                   {PRESETS.map((preset) => (
                     <button
-                      key={preset}
+                      key={preset.amount}
                       type="button"
                       onClick={() => {
                         setIsOther(false);
-                        form.setValue("preset", String(preset));
-                        form.setValue("amount", preset);
+                        form.setValue("preset", String(preset.amount));
+                        form.setValue("amount", preset.amount);
                         form.clearErrors("amount");
                       }}
                       className={cn(
-                        "h-14 rounded-md border text-lg font-medium transition-colors flex items-center justify-center",
-                        currentPreset === String(preset) && !isOther
+                        "h-14 px-3 rounded-md border text-sm sm:text-base font-medium transition-colors flex items-center justify-center text-center whitespace-nowrap",
+                        currentPreset === String(preset.amount) && !isOther
                           ? "border-primary bg-primary/10 text-primary shadow-sm"
                           : "border-input bg-background hover:bg-muted text-foreground"
                       )}
                     >
-                      ${preset}
+                      {preset.label}
                     </button>
                   ))}
 
@@ -99,12 +123,12 @@ export default function SupportPage() {
                     onClick={() => {
                       setIsOther(true);
                       form.setValue("preset", "other");
-                      if (PRESETS.includes(form.getValues("amount"))) {
+                      if (PRESETS.some((p) => p.amount === form.getValues("amount"))) {
                         form.setValue("amount", "" as any);
                       }
                     }}
                     className={cn(
-                      "h-14 rounded-md border text-base font-medium transition-colors flex items-center justify-center",
+                      "h-14 px-3 rounded-md border text-sm sm:text-base font-medium transition-colors flex items-center justify-center",
                       isOther
                         ? "border-primary bg-primary/10 text-primary shadow-sm"
                         : "border-input bg-background hover:bg-muted text-foreground"

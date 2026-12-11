@@ -402,9 +402,14 @@ export async function createContributionCheckout(params: {
         price_data: {
           currency: "usd",
           unit_amount: cents,
+          // TEMPORARY CHRISTMAS CONCERT VERSION — Original Romanian Festival product_data saved below for restoring after the concert:
+          // product_data: {
+          //   name: "Contribution to the Romanian Community Center of Sacramento",
+          //   description: "Supporting the Romanian Festival and community events",
+          // },
           product_data: {
-            name: "Contribution to the Romanian Community Center of Sacramento",
-            description: "Supporting the Romanian Festival and community events",
+            name: "Christmas Concert Sponsorship",
+            description: "Christmas Concert Sponsorship",
           },
         },
         quantity: 1,
