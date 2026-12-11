@@ -31,7 +31,7 @@ export function PublicLayout({
   return (
     <div className={cn("min-h-screen bg-background flex flex-col font-sans", containerClassName)}>
       {/* Navy header bar — matches RCCS */}
-      <header className={cn("w-full bg-secondary shadow-md", headerClassName)}>
+      <header className="w-full shadow-md bg-sidebar-accent-border">
         <div className="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
           <Link href="/">
             <div className="flex items-center gap-3 cursor-pointer">
@@ -52,7 +52,6 @@ export function PublicLayout({
           </Link>
         </div>
       </header>
-
       <div className="flex-1 flex flex-col items-center py-12 px-4">
         <div className="w-full max-w-2xl">
           {/* Page title */}
@@ -69,5 +68,5 @@ export function PublicLayout({
         </div>
       </div>
     </div>
-  )
+  );
 }

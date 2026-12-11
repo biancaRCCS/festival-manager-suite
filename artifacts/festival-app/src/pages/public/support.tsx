@@ -81,7 +81,7 @@ export default function SupportPage() {
     <PublicLayout
       title="Sărbătoarea Colindului"
       containerClassName="bg-white"
-      titleClassName="font-wordmark font-normal text-[#7A1222]"
+      titleClassName="font-wordmark font-normal text-[59px] text-primary-border"
       headerClassName="bg-[#7A1222]"
       brandLabel="Romanian Community Center of Sacramento"
       logoSrc={`${import.meta.env.BASE_URL.replace(/\/$/, "")}/sarbatoarea-colindului-tree@160.png`}
@@ -97,14 +97,14 @@ export default function SupportPage() {
       }
     >
       <div className="-mt-6 mb-8 space-y-4">
-        <p className="font-serif text-xl md:text-2xl text-secondary/85 font-semibold">
+        <p className="font-serif md:text-2xl font-semibold text-[28px] text-secondary">
           A Celebration of Romanian Christmas Carols
         </p>
-        <p className="text-base text-muted-foreground leading-relaxed">
-          Our Christmas concert is our gift to the community: free &amp; open to all, celebrating Romanian traditions handed down through the ages. If our concerts bring you joy, we&apos;d be honored to have you join us as a sponsor &amp; help pass these traditions on to the next generation. Thank you!
+        <p className="text-muted-foreground text-[19px]">
+          Our Christmas concert is our gift to the community: free &amp; open to all, celebrating Romanian traditions handed down through the ages. If our concerts bring you joy, we&apos;d be honored to have you join us as a sponsor &amp; help pass these traditions on to the next generation. We&apos;re truly grateful for your support!
         </p>
         <p className="text-sm md:text-base font-medium text-foreground">
-          Saturday, December 12, 2026 • 6:00 PM • 7800 Wonder St, Citrus Heights, CA 95610
+          Saturday, December 12, 2026 • 6:00 PM         •      7800 Wonder St, Citrus Heights, CA 95610
         </p>
       </div>
       <Card className="border-t-4 border-t-[#7A1222] shadow-lg bg-white">
@@ -128,7 +128,7 @@ export default function SupportPage() {
                       className={cn(
                         "h-14 px-3 rounded-md border text-sm sm:text-base font-medium transition-colors flex items-center justify-center text-center whitespace-nowrap",
                         currentPreset === String(preset.amount) && !isOther
-                          ? "border-[#7A1222] bg-[#7A1222] text-white shadow-sm"
+                          ? "border-[#7A1222] text-white shadow-sm bg-primary-border"
                           : "border-input bg-stone-50 hover:bg-stone-100 text-foreground"
                       )}
                     >
@@ -148,8 +148,8 @@ export default function SupportPage() {
                     className={cn(
                       "h-14 px-3 rounded-md border text-sm sm:text-base font-medium transition-colors flex items-center justify-center",
                       isOther
-                        ? "border-[#7A1222] bg-[#7A1222] text-white shadow-sm"
-                        : "border-input bg-stone-50 hover:bg-stone-100 text-foreground"
+                        ? "border-[#7A1222] text-white shadow-sm bg-primary-border"
+                        : "border-input hover:bg-stone-100 bg-secondary text-border"
                     )}
                   >
                     {/* Original Romanian Festival label: Other */}
