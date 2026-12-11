@@ -1,17 +1,36 @@
 import { Link } from "wouter"
+import { cn } from "@/lib/utils"
 
-export function PublicLayout({ children, title, subtitle }: { children: React.ReactNode, title: string, subtitle?: string }) {
+export function PublicLayout({
+  children,
+  title,
+  subtitle,
+  headerClassName,
+  logoSrc,
+  logoAlt,
+  logoClassName,
+}: {
+  children: React.ReactNode
+  title: string
+  subtitle?: string
+  headerClassName?: string
+  logoSrc?: string
+  logoAlt?: string
+  logoClassName?: string
+}) {
+  const defaultLogoSrc = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/festival-dancers-navy@120.png`
+
   return (
     <div className="min-h-screen bg-background flex flex-col font-sans">
       {/* Navy header bar — matches RCCS */}
-      <header className="w-full bg-secondary shadow-md">
+      <header className={cn("w-full bg-secondary shadow-md", headerClassName)}>
         <div className="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
           <Link href="/">
             <div className="flex items-center gap-3 cursor-pointer">
               <img
-                src={`${import.meta.env.BASE_URL.replace(/\/$/, "")}/festival-dancers-navy@120.png`}
-                alt="Romanian Festival – dancing figures logo"
-                className="h-10 w-auto"
+                src={logoSrc ?? defaultLogoSrc}
+                alt={logoAlt ?? "Romanian Festival – dancing figures logo"}
+                className={cn("h-10 w-auto", logoClassName)}
               />
               <span className="font-serif font-bold text-lg text-white hidden sm:block tracking-wide">
                 Romanian Festival

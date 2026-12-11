@@ -21,6 +21,7 @@ import { useToast } from "@/hooks/use-toast";
  *   title="25 Years and Counting"
  *   subtitle="Since 2001, this community has built something worth continuing. Contributions help us keep building — this festival, and the events that follow."
  * >
+ * (Default PublicLayout header uses navy bg-secondary and /festival-dancers-navy@120.png)
  * Preset grid was: grid-cols-2 md:grid-cols-5 gap-3, button label: $${preset}
  */
 const PRESETS = [
@@ -77,7 +78,13 @@ export default function SupportPage() {
   const isPending = createCheckout.isPending;
 
   return (
-    <PublicLayout title="Sărbătoarea Colindului">
+    <PublicLayout
+      title="Sărbătoarea Colindului"
+      headerClassName="bg-primary"
+      logoSrc={`${import.meta.env.BASE_URL.replace(/\/$/, "")}/sarbatoarea-colindului-tree@160.png`}
+      logoAlt="Sărbătoarea Colindului – embroidered Christmas tree logo"
+      logoClassName="h-11 w-auto bg-white rounded-sm p-0.5 shadow-sm"
+    >
       <div className="-mt-6 mb-8 space-y-4">
         <p className="font-serif text-xl md:text-2xl text-secondary/85 font-semibold">
           A Celebration of Romanian Christmas Carols
