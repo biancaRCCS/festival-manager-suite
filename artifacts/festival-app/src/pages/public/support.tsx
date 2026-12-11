@@ -95,6 +95,18 @@ export default function SupportPage() {
           className="w-full h-auto mb-6 select-none pointer-events-none"
         />
       }
+      footer={
+        <footer className="bg-secondary text-white/60 text-xs text-center py-6 tracking-wide">
+          <div className="flex justify-center mb-4">
+            <img
+              src={`${import.meta.env.BASE_URL.replace(/\/$/, "")}/rccs-logo-white@96.png`}
+              alt="Romanian Community Center of Sacramento logo"
+              className="h-14 w-auto"
+            />
+          </div>
+          <div>Romanian Community Center of Sacramento &copy; {new Date().getFullYear()}</div>
+        </footer>
+      }
     >
       <div className="-mt-6 mb-8 space-y-4">
         <p className="font-serif md:text-2xl font-semibold text-[28px] text-secondary">

@@ -13,6 +13,7 @@ export function PublicLayout({
   brandLabel,
   titleClassName,
   beforeTitle,
+  footer,
 }: {
   children: React.ReactNode
   title: string
@@ -25,6 +26,7 @@ export function PublicLayout({
   brandLabel?: string
   titleClassName?: string
   beforeTitle?: React.ReactNode
+  footer?: React.ReactNode
 }) {
   const defaultLogoSrc = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/festival-dancers-navy@120.png`
 
@@ -67,6 +69,7 @@ export function PublicLayout({
           {children}
         </div>
       </div>
+      {footer}
     </div>
   );
 }
